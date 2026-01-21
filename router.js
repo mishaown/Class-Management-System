@@ -61,13 +61,13 @@ router.get('/employee/classmanage', userAuth, authorize('employee'), classmanage
 router.get('/employee/getnames', getClasses);
 router.post('/employee/new-class', newClass);
 
-// ADMIN ROUTES 
+// ADMIN ROUTES
 router.get('/admin', adminAuth, authorize('admin'), dash_admin)
 router.get('/admin/login', login);
 router.post('/admin/login', login_POST);
-router.get('/admin/create',  createUser);
-router.post('/admin/create',  createUser_POST);
-router.get('/admin/users',  allusers);
+router.get('/admin/create', adminAuth, authorize('admin'), createUser);
+router.post('/admin/create', adminAuth, authorize('admin'), createUser_POST);
+router.get('/admin/users', adminAuth, authorize('admin'), allusers);
 router.get('/admin/modify', adminAuth, authorize('admin'), modifyuser);
 router.delete('/admin/delete', adminAuth, authorize('admin'), deleteuser);
 router.put('/admin/update', adminAuth, authorize('admin'), updateuser);
